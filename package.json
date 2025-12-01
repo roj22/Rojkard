@@ -1,0 +1,21 @@
+{
+  "name": "business-card-studio",
+  "version": "1.0.0",
+  "description": "A professional business card design tool.",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve .",
+    "deploy": "gh-pages -d ."
+  },
+  "keywords": [
+    "business-card",
+    "design",
+    "generator"
+  ],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "gh-pages": "^6.1.1",
+    "serve": "^14.2.1"
+  }
+}
