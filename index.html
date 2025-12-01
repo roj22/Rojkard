@@ -55,140 +55,257 @@
         </div>
 
         <!-- Tabs Navigation -->
-        <div class="flex border-b text-sm font-medium text-gray-500">
-            <input type="text" id="inputName"
-                class="w-full p-2 border rounded focus:ring-2 focus:ring-primary outline-none"
-                placeholder="محەمەد ئەحمەد">
-        </div>
-        <div>
-            <label class="block text-xs font-semibold text-gray-500 uppercase mb-1">ناونیشانی کار</label>
-            <input type="text" id="inputTitle"
-                class="w-full p-2 border rounded focus:ring-2 focus:ring-primary outline-none"
-                placeholder="پەرەپێدەری وێب">
-        </div>
-        <div>
-            <label class="block text-xs font-semibold text-gray-500 uppercase mb-1">کۆمپانیا</label>
-            <input type="text" id="inputCompany"
-                class="w-full p-2 border rounded focus:ring-2 focus:ring-primary outline-none"
-                placeholder="کۆمپانیای تەکنەلۆژیا">
-        </div>
-        <div class="grid grid-cols-2 gap-2">
-            <div>
-                <label class="block text-xs font-semibold text-gray-500 uppercase mb-1">تەلەفۆن</label>
-                <input type="tel" id="inputPhone"
-                    class="w-full p-2 border rounded focus:ring-2 focus:ring-primary outline-none"
-                    placeholder="0750 123 4567" dir="ltr">
-            </div>
-            <div>
-                <label class="block text-xs font-semibold text-gray-500 uppercase mb-1">ئیمەیڵ</label>
-                <input type="email" id="inputEmail"
-                    class="w-full p-2 border rounded focus:ring-2 focus:ring-primary outline-none"
-                    placeholder="info@example.com" dir="ltr">
-            </div>
-        </div>
-        <div>
-            <label class="block text-xs font-semibold text-gray-500 uppercase mb-1">وێبسایت</label>
-            <input type="url" id="inputWebsite"
-                class="w-full p-2 border rounded focus:ring-2 focus:ring-primary outline-none"
-                placeholder="www.example.com" dir="ltr">
-        </div>
-        <div>
-            <label class="block text-xs font-semibold text-gray-500 uppercase mb-1">ناونیشان</label>
-            <textarea id="inputAddress" rows="2"
-                class="w-full p-2 border rounded focus:ring-2 focus:ring-primary outline-none"
-                placeholder="سلێمانی، شەقامی سالم..."></textarea>
-        </div>
-        </div>
+        <div class="flex border-b text-sm font-medium text-gray-500 overflow-x-auto">
+            <button class="flex-1 py-3 hover:text-primary active-tab text-primary" data-tab="details">
+                <i class="fa-solid fa-pen-to-square mb-1 block text-lg"></i> زانیاری
+            </button>
+            <button class="flex-1 py-3 hover:text-primary" data-tab="templates">
+                <i class="fa-solid fa-layer-group mb-1 block text-lg"></i> دیزاین
+            </button>
+            <button class="flex-1 py-3 hover:text-primary" data-tab="design">
+                <i class="fa-solid fa-palette mb-1 block text-lg"></i> ڕێکخستن
+            </button>
+            <button class="flex-1 py-3 hover:text-primary" data-tab="saved">
+                <i class="fa-solid fa-folder-open mb-1 block text-lg"></i> خەزن
+            </button>
+            <button class="flex-1 py-3 hover:text-primary text-purple-600" data-tab="ai">
+                <i class="fa-solid fa-wand-magic-sparkles mb-1 block text-lg"></i> AI
+            </button>
         </div>
 
-        <!-- 2. Templates Panel -->
-        <div id="panel-templates" class="tab-panel hidden">
-            <h2 class="text-lg font-bold mb-4">دیزاینێک هەڵبژێرە</h2>
+        <!-- Tab Content Area -->
+        <div class="flex-1 overflow-y-auto p-5 custom-scrollbar" id="sidebarContent">
 
-            <!-- Custom Upload Button -->
-            <label for="customBgInput"
-                class="mb-4 p-4 border-2 border-dashed border-primary/50 bg-blue-50 rounded-lg cursor-pointer hover:bg-blue-100 transition flex items-center justify-center gap-3"
-                id="uploadCustomBtn">
-                <i class="fa-solid fa-cloud-arrow-up text-primary text-xl"></i>
-                <span class="text-primary font-bold text-sm">بارکردنی دیزاینی تایبەت</span>
-            </label>
-            <input type="file" id="customBgInput" class="hidden" accept="image/*">
-
-            <div class="grid grid-cols-2 gap-3" id="templateGrid">
-                <!-- Templates injected by JS -->
-            </div>
-        </div>
-
-        <!-- 3. Design Panel -->
-        <div id="panel-design" class="tab-panel hidden">
-            <h2 class="text-lg font-bold mb-4">ڕێکخستنەکان</h2>
-
-            <div class="mb-6">
-                <label class="block text-xs font-semibold text-gray-500 uppercase mb-2">لۆگۆ</label>
-                <div
-                    class="border-2 border-dashed border-gray-300 rounded-lg p-4 text-center hover:bg-gray-50 transition cursor-pointer relative">
-                    <input type="file" id="logoInput" class="absolute inset-0 opacity-0 cursor-pointer z-50"
-                        accept="image/*">
-                    <i class="fa-solid fa-cloud-arrow-up text-2xl text-gray-400 mb-2"></i>
-                    <p class="text-sm text-gray-500">کلیک بکە بۆ دانانی لۆگۆ</p>
-                </div>
-                <button id="removeBgBtn"
-                    class="mt-2 w-full py-1 text-xs bg-purple-100 text-purple-700 rounded hover:bg-purple-200 hidden">
-                    <i class="fa-solid fa-wand-magic"></i> لابردنی باکگراوند (AI)
-                </button>
-            </div>
-
-            <div class="mb-6">
-                <label class="block text-xs font-semibold text-gray-500 uppercase mb-2">ڕەنگەکان</label>
-                <div class="flex gap-2 flex-wrap" id="colorPalette">
-                    <!-- Colors injected by JS -->
-                </div>
-                <input type="color" id="customColor" class="w-full h-8 mt-2 cursor-pointer rounded">
-            </div>
-
-            <div class="mb-6">
-                <label class="block text-xs font-semibold text-gray-500 uppercase mb-2">ڕەنگی نووسین</label>
-                <!-- Main Canvas Area -->
-                <main class="flex-1 bg-gray-200 flex flex-col relative overflow-hidden">
-                    <!-- Toolbar -->
-                    <div class="h-14 bg-white border-b flex items-center justify-between px-6">
-                        <div class="flex items-center gap-4">
-                            <button class="text-gray-500 hover:text-gray-800" title="Undo"><i
-                                    class="fa-solid fa-rotate-left"></i></button>
-                            <button class="text-gray-500 hover:text-gray-800" title="Redo"><i
-                                    class="fa-solid fa-rotate-right"></i></button>
-                            <div class="h-4 w-px bg-gray-300"></div>
-                            <span class="text-sm text-gray-500">خەزنکرا</span>
+            <!-- 1. Details Panel -->
+            <div id="panel-details" class="tab-panel">
+                <h2 class="text-lg font-bold mb-4">زانیارییە کەسییەکان</h2>
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-500 uppercase mb-1">ناوی تەواو</label>
+                        <input type="text" id="inputName"
+                            class="w-full p-2 border rounded focus:ring-2 focus:ring-primary outline-none"
+                            placeholder="محەمەد ئەحمەد">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-500 uppercase mb-1">ناونیشانی کار</label>
+                        <input type="text" id="inputTitle"
+                            class="w-full p-2 border rounded focus:ring-2 focus:ring-primary outline-none"
+                            placeholder="پەرەپێدەری وێب">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-500 uppercase mb-1">کۆمپانیا</label>
+                        <input type="text" id="inputCompany"
+                            class="w-full p-2 border rounded focus:ring-2 focus:ring-primary outline-none"
+                            placeholder="کۆمپانیای تەکنەلۆژیا">
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-500 uppercase mb-1">تەلەفۆن</label>
+                            <input type="tel" id="inputPhone"
+                                class="w-full p-2 border rounded focus:ring-2 focus:ring-primary outline-none"
+                                placeholder="0750 123 4567" dir="ltr">
                         </div>
-                        <div class="flex items-center gap-2">
-                            <button class="px-3 py-1 text-sm border rounded hover:bg-gray-50" id="flipBtn">دیوی
-                                پشتەوە</button>
-                            <button class="px-3 py-1 text-sm border rounded hover:bg-gray-50"
-                                id="resetBtn">سڕینەوە</button>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-500 uppercase mb-1">ئیمەیڵ</label>
+                            <input type="email" id="inputEmail"
+                                class="w-full p-2 border rounded focus:ring-2 focus:ring-primary outline-none"
+                                placeholder="info@example.com" dir="ltr">
                         </div>
                     </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-500 uppercase mb-1">وێبسایت</label>
+                        <input type="url" id="inputWebsite"
+                            class="w-full p-2 border rounded focus:ring-2 focus:ring-primary outline-none"
+                            placeholder="www.example.com" dir="ltr">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-500 uppercase mb-1">ناونیشان</label>
+                        <textarea id="inputAddress" rows="2"
+                            class="w-full p-2 border rounded focus:ring-2 focus:ring-primary outline-none"
+                            placeholder="سلێمانی، شەقامی سالم..."></textarea>
+                    </div>
+                </div>
+            </div>
 
-                    <!-- Canvas Wrapper -->
-                    <div class="flex-1 flex items-center justify-center p-10 overflow-auto" id="canvasWrapper">
+            <!-- 2. Templates Panel -->
+            <div id="panel-templates" class="tab-panel hidden">
+                <h2 class="text-lg font-bold mb-4">دیزاینێک هەڵبژێرە</h2>
 
-                        <!-- The Business Card -->
-                        <div id="cardCanvas"
-                            class="relative bg-white shadow-2xl transition-all duration-300 transform hover:scale-105 origin-center">
-                            <!-- Content injected by JS based on Template -->
-                            <div class="absolute inset-0 flex items-center justify-center text-gray-400">
-                                ...بارکردنی دیزاین
+                <!-- Custom Upload Button -->
+                <label for="customBgInput"
+                    class="mb-4 p-4 border-2 border-dashed border-primary/50 bg-blue-50 rounded-lg cursor-pointer hover:bg-blue-100 transition flex items-center justify-center gap-3"
+                    id="uploadCustomBtn">
+                    <i class="fa-solid fa-cloud-arrow-up text-primary text-xl"></i>
+                    <span class="text-primary font-bold text-sm">بارکردنی دیزاینی تایبەت</span>
+                </label>
+                <input type="file" id="customBgInput" class="hidden" accept="image/*">
+
+                <div class="grid grid-cols-2 gap-3" id="templateGrid">
+                    <!-- Templates injected by JS -->
+                </div>
+            </div>
+
+            <!-- 3. Design Panel -->
+            <div id="panel-design" class="tab-panel hidden">
+                <h2 class="text-lg font-bold mb-4">ڕێکخستنەکان</h2>
+
+                <div class="mb-6">
+                    <label class="block text-xs font-semibold text-gray-500 uppercase mb-2">لۆگۆ</label>
+                    <div
+                        class="border-2 border-dashed border-gray-300 rounded-lg p-4 text-center hover:bg-gray-50 transition cursor-pointer relative">
+                        <input type="file" id="logoInput" class="absolute inset-0 opacity-0 cursor-pointer z-50"
+                            accept="image/*">
+                        <i class="fa-solid fa-cloud-arrow-up text-2xl text-gray-400 mb-2"></i>
+                        <p class="text-sm text-gray-500">کلیک بکە بۆ دانانی لۆگۆ</p>
+                    </div>
+                    <button id="removeBgBtn"
+                        class="mt-2 w-full py-1 text-xs bg-purple-100 text-purple-700 rounded hover:bg-purple-200 hidden">
+                        <i class="fa-solid fa-wand-magic"></i> لابردنی باکگراوند (AI)
+                    </button>
+                </div>
+
+                <div class="mb-6">
+                    <label class="block text-xs font-semibold text-gray-500 uppercase mb-2">ڕەنگەکان</label>
+                    <div class="flex gap-2 flex-wrap" id="colorPalette">
+                        <!-- Colors injected by JS -->
+                    </div>
+                    <input type="color" id="customColor" class="w-full h-8 mt-2 cursor-pointer rounded">
+                </div>
+
+                <div class="mb-6">
+                    <label class="block text-xs font-semibold text-gray-500 uppercase mb-2">ڕەنگی نووسین</label>
+                    <div class="flex items-center gap-2">
+                        <input type="color" id="textColor" class="w-10 h-10 cursor-pointer rounded border"
+                            value="#1f2937">
+                        <span class="text-xs text-gray-500">لێرەوە ڕەنگی دەق بگۆڕە</span>
+                    </div>
+                </div>
+
+                <div class="mb-6">
+                    <label class="block text-xs font-semibold text-gray-500 uppercase mb-2">فۆنت</label>
+                    <select id="fontSelect" class="w-full p-2 border rounded mb-2 font-sans">
+                        <option value="font-sans" class="font-sans">سادە (Vazirmatn)</option>
+                        <option value="font-amiri" class="font-amiri">کلاسیک (Amiri)</option>
+                        <option value="font-lateef" class="font-lateef">دەستنووس (Lateef)</option>
+                        <option value="font-noto" class="font-noto">نەسخ (Noto Naskh)</option>
+                    </select>
+
+                    <div class="flex gap-2 mb-2">
+                        <div class="flex-1">
+                            <label class="block text-[10px] text-gray-400 mb-1">قەبارە</label>
+                            <select id="fontSizeSelect" class="w-full p-2 border rounded text-sm">
+                                <option value="small">بچووک</option>
+                                <option value="medium" selected>مامناوەند</option>
+                                <option value="large">گەورە</option>
+                                <option value="xl">زۆر گەورە</option>
+                            </select>
+                        </div>
+                        <div class="flex-1">
+                            <label class="block text-[10px] text-gray-400 mb-1">ڕێکخستن</label>
+                            <div class="flex border rounded overflow-hidden">
+                                <button class="flex-1 py-2 hover:bg-gray-100 align-btn" data-align="right"><i
+                                        class="fa-solid fa-align-right"></i></button>
+                                <button class="flex-1 py-2 hover:bg-gray-100 align-btn" data-align="center"><i
+                                        class="fa-solid fa-align-center"></i></button>
+                                <button class="flex-1 py-2 hover:bg-gray-100 align-btn" data-align="left"><i
+                                        class="fa-solid fa-align-left"></i></button>
                             </div>
                         </div>
                     </div>
-                </main>
+                </div>
 
-                <!-- Scripts -->
-                <script src="js/templates.js"></script>
-                <script src="js/utils.js"></script>
-                <script src="js/draggable.js"></script>
-                <script src="js/ai-assistant.js"></script>
-                <script src="js/editor.js"></script>
-                <script src="js/app.js"></script>
+                <button id="downloadBtn"
+                    class="w-full py-3 bg-primary text-white font-bold rounded-lg shadow-lg hover:bg-blue-700 transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-download"></i> دابەزاندنی کارت
+                </button>
+            </div>
+
+            <!-- 4. Saved Projects Panel -->
+            <div id="panel-saved" class="tab-panel hidden">
+                <h2 class="text-lg font-bold mb-4">دیزاینە خەزنکراوەکان</h2>
+                <div id="savedProjectsList" class="space-y-3">
+                    <!-- Projects injected by JS -->
+                    <p class="text-sm text-gray-500 text-center py-10">هیچ دیزاینێک خەزن نەکراوە.</p>
+                </div>
+            </div>
+
+            <!-- 5. AI Panel -->
+            <div id="panel-ai" class="tab-panel hidden h-full flex flex-col">
+                <h2 class="text-lg font-bold mb-4">یاریدەدەری زیرەک (AI)</h2>
+
+                <div class="mb-4">
+                    <label class="block text-xs font-semibold text-gray-500 uppercase mb-1">Gemini API Key</label>
+                    <input type="password" id="apiKeyInput" class="w-full p-2 border rounded text-sm"
+                        placeholder="Paste your API Key here...">
+                    <p class="text-[10px] text-gray-400 mt-1">Leave empty or type "demo" for Mock Mode.</p>
+                </div>
+
+                <div class="flex-1 bg-gray-50 border rounded-lg p-3 overflow-y-auto mb-4 space-y-3" id="chatHistory">
+                    <div class="flex gap-2">
+                        <div class="w-8 h-8 rounded-full bg-purple-100 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-robot text-purple-600 text-xs"></i>
+                        </div>
+                        <div
+                            class="bg-white border text-gray-700 p-3 rounded-lg rounded-tr-none shadow-sm text-sm max-w-[85%]">
+                            سڵاو! من یاریدەدەری زیرەکم. دەتوانم یارمەتیت بدەم لە دیزاینکردنی کارتەکەت. پیشەکەت یان
+                            ستایلی دڵخوازت بنووسە.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex gap-2">
+                    <textarea id="aiPromptInput" rows="1"
+                        class="flex-1 p-2 border rounded resize-none focus:ring-2 focus:ring-purple-500 outline-none"
+                        placeholder="نموونە: دیزاینێکی مۆدێرن بۆ ئەندازیار..."></textarea>
+                    <button id="aiSendBtn"
+                        class="bg-purple-600 text-white w-10 h-10 rounded flex items-center justify-center hover:bg-purple-700 transition">
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </aside>
+
+    <!-- Main Canvas Area -->
+    <main class="flex-1 bg-gray-200 flex flex-col relative overflow-hidden">
+        <!-- Toolbar -->
+        <div class="h-14 bg-white border-b flex items-center justify-between px-6">
+            <div class="flex items-center gap-4">
+                <button class="text-gray-500 hover:text-gray-800" title="Undo"><i
+                        class="fa-solid fa-rotate-left"></i></button>
+                <button class="text-gray-500 hover:text-gray-800" title="Redo"><i
+                        class="fa-solid fa-rotate-right"></i></button>
+                <div class="h-4 w-px bg-gray-300"></div>
+                <span class="text-sm text-gray-500">خەزنکرا</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <button class="px-3 py-1 text-sm border rounded hover:bg-gray-50" id="flipBtn">دیوی پشتەوە</button>
+                <button class="px-3 py-1 text-sm border rounded hover:bg-gray-50" id="resetBtn">سڕینەوە</button>
+            </div>
+        </div>
+
+        <!-- Canvas Wrapper -->
+        <div class="flex-1 flex items-center justify-center p-10 overflow-auto" id="canvasWrapper">
+
+            <!-- The Business Card -->
+            <div id="cardCanvas"
+                class="relative bg-white shadow-2xl transition-all duration-300 transform hover:scale-105 origin-center">
+                <!-- Content injected by JS based on Template -->
+                <div class="absolute inset-0 flex items-center justify-center text-gray-400">
+                    ...بارکردنی دیزاین
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Scripts -->
+    <script src="js/templates.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/draggable.js"></script>
+    <script src="js/ai-assistant.js"></script>
+    <script src="js/editor.js"></script>
+    <script src="js/app.js"></script>
 </body>
 
 </html>

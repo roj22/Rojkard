@@ -60,7 +60,8 @@ const AIAssistant = {
         `;
 
         // 3. Call Gemini API
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-pro:generateContent?key=${apiKey}`;
+        // Switching to standard gemini-pro for maximum compatibility
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent?key=${apiKey}`;
 
         try {
             const response = await fetch(url, {
